@@ -18,7 +18,11 @@ export function getDb() {
     if (!connectionString) {
       throw new Error('DATABASE_URL não definida no arquivo .env');
     }
-    client = postgres(connectionString, { max: 10 });
+    client = postgres(connectionString, {
+      max: 1,
+      idle_timeout: 20,
+      connect_timeout: 10,
+    });
     db = drizzle(client, { schema });
   }
   return db;
